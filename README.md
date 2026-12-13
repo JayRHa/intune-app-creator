@@ -28,10 +28,18 @@ Packaging a Windows application for Microsoft Intune takes several repetitive st
 
 ## Quickstart
 
+Use Windows PowerShell 5.1 with WPF. The UI loads MaterialDesignColors and MaterialDesignThemes.Wpf from `libaries/`. The full workflow uses the IntuneWin32App module, Chocolatey and the Microsoft content prep utility. Review these dependencies before running the full workflow.
+
+For example, a fictional app named **Contoso Notes** with package ID `contoso-notes` would have an `install.ps1` setup script and an `install.intunewin` output. This is an illustration. The full creation path can upload to Intune. Use a disposable test tenant and check the package and detection rule before assignment.
+
 ```powershell
 git clone https://github.com/JayRHa/intune-app-creator.git
 cd intune-app-creator
-Get-ChildItem -Recurse *.dll | Unblock-File
+# First inspect the two bundled WPF dependencies and review the setup steps.
+Get-ChildItem .\libaries\*.dll | Get-FileHash
+# Load and close the window without package installation or sign-in.
+.\tests\Window.Tests.ps1
+# Full startup can install modules and Chocolatey.
 .\Start-IntuneAppCreator.ps1
 ```
 

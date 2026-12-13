@@ -39,14 +39,9 @@ function Start-Init {
 
     if (-not(Install-PSGalleryModule -Module 'IntuneWin32App')){return $false}
   
-    # Create temp folder
-    if(-not (Test-Path $global:PathSources)) {
-      New-Item $global:PathSources -Itemtype Directory
-    }else{
-      Remove-Item -Recurse -Force $global:PathSources
-      New-Item $global:PathSources -Itemtype Directory
-    }
-
+    # Keep prior packages intact. Each launch uses a separate staging directory.
+    $global:PathSources = Join-Path $global:PathSources ([guid]::NewGuid().ToString('N'))
+    $null = New-Item -Path $global:PathSources -ItemType Directory -Force -ErrorAction Stop
 
     return $true
 }
